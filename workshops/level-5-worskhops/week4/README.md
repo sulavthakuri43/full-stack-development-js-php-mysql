@@ -43,3 +43,17 @@ PHP error log:
 | index.php | Read: list, search, filter, pagination |
 | add.php / edit.php / delete.php | Create, update, delete |
 | uploads/ | Uploaded images (not committed) |
+
+
+NOTE:
+### Why .gitkeep exists in uploads folder?
+Git only tracks files, never empty folders. If uploads/ has nothing inside it, Git ignores the folder, so it wouldn't exist when someone clones your repo or when you upload the project. Putting an empty file called .gitkeep inside gives Git something to track, so the folder is kept.
+
+NOTE: .gitignore has two lines:
+- uploads/*
+- !uploads/.gitkeep
+
+The first line tells Git to ignore everything uploaded into uploads/, so user images stay out of GitHub. The second line says "but keep .gitkeep". The result is that the empty uploads/ folder is saved in your repo, and your upload code has somewhere to save images.
+
+### What to do with it?
+Nothing. Leave it in the folder and upload it with the rest of the project. It's harmless and has no content.
